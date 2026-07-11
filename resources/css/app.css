@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --brand-bg: #020D08;
+    --brand-primary: #55C878;
+    --brand-glow: #77E39A;
+    --brand-white: #FFFFFF;
+    --brand-muted: #D7DDD9;
+    --brand-card: #07150E;
+    --brand-border: rgba(85, 200, 120, 0.20);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    direction: rtl;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top right, rgba(85, 200, 120, 0.15), transparent 32rem),
+        radial-gradient(circle at bottom left, rgba(119, 227, 154, 0.08), transparent 28rem),
+        var(--brand-bg);
+    color: var(--brand-white);
+    font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif;
+}
+
+::selection {
+    background: rgba(85, 200, 120, 0.35);
+    color: var(--brand-white);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-brand-dark shadow-[0_0_28px_rgba(85,200,120,0.28)] transition duration-300 hover:bg-brand-glow hover:shadow-[0_0_40px_rgba(119,227,154,0.40)] focus:outline-none focus:ring-2 focus:ring-brand-glow focus:ring-offset-2 focus:ring-offset-brand-dark;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center rounded-full border border-brand-border bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:border-brand-primary hover:bg-brand-primary/10 hover:text-brand-glow focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 focus:ring-offset-brand-dark;
+    }
+
+    .card-tech {
+        @apply rounded-3xl border border-brand-border bg-brand-card/85 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur;
+    }
+
+    .section-padding {
+        @apply px-4 py-16 sm:px-6 lg:px-8 lg:py-24;
+    }
+
+    .glow-text {
+        @apply text-brand-glow drop-shadow-[0_0_18px_rgba(119,227,154,0.35)];
+    }
+
+    .network-bg {
+        background-image:
+            linear-gradient(rgba(85, 200, 120, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(85, 200, 120, 0.08) 1px, transparent 1px),
+            radial-gradient(circle, rgba(119, 227, 154, 0.18) 1px, transparent 1.5px);
+        background-position: center;
+        background-size: 56px 56px, 56px 56px, 28px 28px;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .rtl\:space-x-reverse:where([dir='rtl'], [dir='rtl'] *) {
+        --tw-space-x-reverse: 1;
+    }
+}
