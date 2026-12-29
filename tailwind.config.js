@@ -5,6 +5,7 @@ import typography from '@tailwindcss/typography';
 export default {
   content: [
     './resources/**/*.blade.php',
+    './resources/js/**/*.js',
     './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
   ],
   darkMode: 'class',

@@ -33,6 +33,7 @@ class MenuSeeder extends Seeder
             ['الخدمات', 'services', '/services'],
             ['الأنظمة', 'systems', '/systems'],
             ['المشاريع', 'projects.index', '/projects'],
+            ['الاستضافة والسيرفرات', 'hosting', '/hosting'],
             ['آلية العمل', 'process', '/process'],
             ['الأسئلة الشائعة', 'faqs', '/faqs'],
             ['سياسة الخصوصية', 'privacy', '/privacy'],
@@ -42,7 +43,7 @@ class MenuSeeder extends Seeder
         foreach ($headerItems as $index => [$title, $route, $url]) {
             $header->allItems()->firstOrCreate(
                 ['title' => $title],
-                ['route_name' => $route, 'url' => $url, 'target' => '_self', 'is_visible' => true, 'sort_order' => $index + 1],
+                ['route_name' => $route, 'url' => $url, 'target' => '_self', 'is_visible' => ! in_array($route, ['home', 'hosting'], true), 'sort_order' => $index + 1],
             );
         }
 

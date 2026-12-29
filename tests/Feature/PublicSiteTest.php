@@ -34,6 +34,12 @@ class PublicSiteTest extends TestCase
             ->assertDontSee('966500000000')->assertDontSee('+966')->assertDontSee('ALPHAWAVE TECH')->assertDontSee('الرياض');
     }
 
+    public function test_home_page_keeps_its_own_title(): void
+    {
+        // Loop variables in a view reach the layout, so one named $title or $project would replace the page title.
+        $this->get('/')->assertSee('<title>'.e(setting('seo.seo_title')).'</title>', false);
+    }
+
     public function test_admin_login_has_security_headers(): void
     {
         $this->get('/admin/login')->assertOk()->assertHeader('X-Frame-Options', 'SAMEORIGIN')->assertHeader('Content-Security-Policy');

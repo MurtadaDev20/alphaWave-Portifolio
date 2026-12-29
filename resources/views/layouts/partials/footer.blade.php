@@ -24,12 +24,15 @@
         $socialLinks = collect();
     }
 
+    // Legal pages sit in the bottom line, away from the links people look for.
+    [$legalLinks, $quickLinks] = collect($quickLinks)->partition(fn ($link) => in_array($link['route'] ?? null, ['privacy', 'terms'], true));
+
     $email = setting('contact.email');
     $phone = setting('contact.phone');
     $platforms = ['instagram' => 'انستغرام', 'facebook' => 'فيسبوك', 'youtube' => 'يوتيوب', 'linkedin' => 'لينكدإن', 'x' => 'إكس', 'tiktok' => 'تيك توك', 'telegram' => 'تلغرام'];
 @endphp
 
-<footer class="relative z-10 border-t border-brand-border bg-brand-card">
+<footer class="relative z-10 border-t border-brand-border bg-brand-dark">
     <div class="mx-auto grid max-w-[84rem] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div class="lg:col-span-2">
             <x-logo />
@@ -73,7 +76,10 @@
         </div>
     </div>
 
-    <div class="border-t border-brand-border px-4 py-5 text-center text-sm text-brand-muted">
-        © {{ now()->year }} {{ setting('general.company_name_en', 'ALPHA WAVE TECH') }}. {{ setting('general.copyright', 'جميع الحقوق محفوظة') }}
+    <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-brand-muted">
+        <span>© {{ now()->year }} {{ setting('general.company_name_en', 'ALPHA WAVE TECH') }}. {{ setting('general.copyright', 'جميع الحقوق محفوظة') }}</span>
+        @foreach ($legalLinks as $link)
+            <a href="{{ route($link['route']) }}" class="transition hover:text-brand-glow">{{ $link['label'] }}</a>
+        @endforeach
     </div>
 </footer>

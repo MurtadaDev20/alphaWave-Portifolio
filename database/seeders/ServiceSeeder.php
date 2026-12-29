@@ -38,7 +38,7 @@ class ServiceSeeder extends Seeder
                     'description' => $short.' نعمل وفق مراحل واضحة تبدأ بالتحليل وتنتهي بإطلاق مستقر مدعوم بتوثيق ودعم فني.',
                     'features' => $features,
                     'is_published' => true,
-                    'show_on_homepage' => true,
+                    'show_on_homepage' => ! in_array($slug, ['systems-analysis', 'ui-ux-design', 'saas-platforms'], true),
                     'sort_order' => $index + 1,
                     'seo_title' => $name.' | ALPHA WAVE TECH',
                     'seo_description' => $short,
