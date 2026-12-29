@@ -17,7 +17,7 @@ class HostingController extends Controller
 
     public function store(StoreHostingRequestRequest $request): RedirectResponse
     {
-        HostingRequest::query()->create($request->validated() + [
+        HostingRequest::query()->create($request->safe()->except('privacy_accepted') + [
             'status' => 'new',
         ]);
 

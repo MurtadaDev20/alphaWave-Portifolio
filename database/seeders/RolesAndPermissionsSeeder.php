@@ -76,13 +76,16 @@ class RolesAndPermissionsSeeder extends Seeder
                 ->orWhere('name', 'like', 'export subscriber');
         })->get());
 
-        $editor->syncPermissions(Permission::where(function ($query): void {
-            $query->where('name', 'like', 'view %')
-                ->orWhere('name', 'like', 'create %')
-                ->orWhere('name', 'like', 'update %')
-                ->orWhere('name', 'like', 'publish %');
-        })->where('name', 'not like', '% user')->get());
+        // Editors and viewers work on site content only: no customer requests, messages, subscribers or accounts.
+        $private = ['project_request', 'contact_message', 'hosting_request', 'subscriber', 'user'];
+        $content = array_diff($resources, $private);
 
-        $viewer->syncPermissions(Permission::where('name', 'like', 'view %')->get());
+        $editor->syncPermissions($this->permissionNames(['view', 'create', 'update', 'publish'], $content));
+        $viewer->syncPermissions($this->permissionNames(['view'], $content));
+    }
+
+    private function permissionNames(array $actions, array $resources): array
+    {
+        return collect($actions)->crossJoin($resources)->map(fn (array $pair): string => implode(' ', $pair))->all();
     }
 }

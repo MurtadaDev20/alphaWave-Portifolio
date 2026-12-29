@@ -25,9 +25,9 @@ class TrackVisitor
             Visitor::query()->create([
                 'ip_address' => $request->ip(),
                 'user_agent' => Str::limit((string) $request->userAgent(), 1000, ''),
-                'page_url' => Str::limit($request->fullUrl(), 255, ''),
-                'referrer' => Str::limit((string) $request->headers->get('referer'), 255, ''),
-                'session_id' => $request->hasSession() ? $request->session()->getId() : null,
+                'page_url' => Str::limit($request->url(), 255, ''),
+                'referrer' => Str::limit(Str::before((string) $request->headers->get('referer'), '?'), 255, ''),
+                'session_id' => $request->hasSession() ? hash_hmac('sha256', $request->session()->getId(), (string) config('app.key')) : null,
                 'visited_at' => now(),
             ]);
         } catch (Throwable) {

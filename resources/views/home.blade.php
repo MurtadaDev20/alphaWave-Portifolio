@@ -9,215 +9,171 @@
         $cta = $sections['cta'] ?? null;
     @endphp
 
-    <section class="section-padding relative overflow-hidden">
-        <div class="absolute inset-x-0 top-0 h-80 network-bg opacity-20"></div>
-        <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+    <section class="relative overflow-hidden px-4 pb-28 pt-12 sm:px-6 lg:px-8 lg:pb-44 lg:pt-20">
+        <x-wave class="absolute inset-x-0 bottom-0 h-40 w-full lg:h-64" />
+
+        <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-                <div class="mb-6 flex items-center gap-3">
-                    <img src="{{ asset('images/logo-icon.svg') }}" alt="ALPHAWAVE TECH" class="h-12 w-12">
-                    <div>
-                        <p class="text-lg font-bold tracking-[0.2em] text-white">ALPHAWAVE</p>
-                        <p class="text-sm font-semibold tracking-[0.35em] text-brand-primary">TECH</p>
-                    </div>
-                </div>
-                <h1 class="text-balance text-3xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+                <h1 class="text-4xl font-bold leading-snug text-brand-white sm:text-5xl sm:leading-snug lg:text-6xl lg:leading-tight">
                     {{ $hero?->title ?? 'نحوّل فكرتك إلى نظام رقمي متكامل' }}
                 </h1>
-                <p class="mt-6 max-w-2xl text-lg leading-9 text-brand-muted">
-                    {{ $hero?->content ?? 'نصنع أنظمة إلكترونية متكاملة وليست مجرد مواقع، مع تجربة عربية احترافية وبنية تقنية قابلة للنمو.' }}
-                </p>
-                <div class="mt-9 flex flex-wrap gap-4">
-                    @foreach (($hero?->buttons ?? []) as $button)
-                        @php
-                            $href = isset($button['route']) && Route::has($button['route']) ? route($button['route']) : ($button['url'] ?? '#');
-                        @endphp
-                        <x-button :href="$href" :variant="$button['variant'] ?? 'primary'">{{ $button['label'] }}</x-button>
-                    @endforeach
+                <div class="rich mt-6 max-w-xl text-lg leading-9 text-brand-muted">
+                    {{ rich_text($hero?->content ?? 'مواقع وأنظمة إدارية ومتاجر ولوحات تحكم، نبنيها حسب شغلك.') }}
                 </div>
-            </div>
+                <x-section-buttons :buttons="$hero?->buttons" class="mt-9" />
 
-            <div class="card-tech relative overflow-hidden">
-                <div class="absolute inset-0 network-bg opacity-30"></div>
-                <div class="relative">
-                    <img src="{{ asset('images/logo-icon.svg') }}" alt="" class="h-16 w-16">
-                    <h2 class="mt-8 text-2xl font-semibold text-white">{{ $hero?->subtitle ?? 'نصنع أنظمة إلكترونية... وليس مجرد مواقع' }}</h2>
-                    <p class="mt-4 leading-8 text-brand-muted">
-                        نقدم حلولاً برمجية مبتكرة تلبي احتياجات عملك، مع فريق محترف يركز على الجودة لتحقيق أهدافك الرقمية.
-                    </p>
-                    <div class="mt-8 grid grid-cols-2 gap-3 text-center sm:grid-cols-3">
+                @if ($counters->isNotEmpty())
+                    <dl class="mt-12 flex flex-wrap gap-x-10 gap-y-6">
                         @foreach ($counters as $counter)
-                            <div class="rounded-2xl border border-brand-border bg-white/5 p-4">
-                                <span class="block text-2xl font-bold text-brand-glow">{{ $counter->value }}{{ $counter->suffix }}</span>
-                                <span class="text-xs text-brand-muted">{{ $counter->label }}</span>
+                            <div class="flex flex-col-reverse">
+                                <dt class="text-sm text-brand-muted">{{ $counter->label }}</dt>
+                                <dd class="text-3xl font-bold text-brand-glow"><bdi>{{ $counter->value }}{{ $counter->suffix }}</bdi></dd>
                             </div>
                         @endforeach
-                    </div>
+                    </dl>
+                @endif
+            </div>
+
+            <x-system-preview />
+        </div>
+    </section>
+
+    @if ($services->isNotEmpty())
+        <section class="section-padding border-t border-brand-border bg-brand-card">
+            <div class="mx-auto max-w-7xl">
+                <x-section-heading :title="$sections['services']->title ?? 'خدمات تقنية متكاملة'" :description="$sections['services']->content ?? null" />
+                <div class="mt-10 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($services as $service)
+                        <div class="flex gap-4 border-t border-brand-border py-6">
+                            <x-tech-icon :name="$service->icon ?? 'cpu-chip'" class="mt-1 h-7 w-7" />
+                            <div>
+                                <h3 class="text-lg font-semibold text-brand-white">{{ $service->name }}</h3>
+                                <p class="mt-2 leading-7 text-brand-muted">{{ $service->short_description }}</p>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
+                <x-button href="{{ route('services') }}" variant="secondary" class="mt-8">كل الخدمات</x-button>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
-    <section class="section-padding pt-0">
-        <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div>
-                <x-section-heading align="right" :eyebrow="$about?->subtitle" :title="$about?->title" :description="$about?->content" />
-                <x-button href="{{ route('about') }}" variant="secondary" class="mt-8">تعرف علينا أكثر</x-button>
+    @if ($projects->isNotEmpty())
+        <section class="section-padding">
+            <div class="mx-auto max-w-7xl">
+                <x-section-heading :title="$sections['projects']->title ?? 'نماذج من أعمالنا'" :description="$sections['projects']->content ?? null" />
+                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($projects->take(3) as $featuredProject)
+                        <x-project-card :project="$featuredProject" />
+                    @endforeach
+                </div>
+                <x-button href="{{ route('projects.index') }}" variant="secondary" class="mt-8">كل المشاريع</x-button>
             </div>
-            <div class="grid gap-4 sm:grid-cols-2">
-                @foreach (($about?->settings['points'] ?? []) as $point)
-                    <div class="card-tech">
-                        <span class="text-2xl font-bold text-brand-glow">0{{ $loop->iteration }}</span>
-                        <p class="mt-3 font-semibold text-white">{{ $point }}</p>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
-    <section class="section-padding">
-        <div class="mx-auto max-w-7xl">
-            <x-section-heading :title="$sections['services']->title ?? 'خدمات تقنية متكاملة'" :description="$sections['services']->content ?? null" />
-            <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                @foreach ($services as $service)
-                    <article class="card-tech group transition duration-300 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-[0_0_40px_rgba(85,200,120,0.12)]">
-                        <div class="mb-5 inline-flex rounded-2xl bg-brand-primary/10 p-3">
-                            <x-tech-icon :name="$service->icon ?? 'cpu-chip'" class="h-7 w-7" />
+    @if ($systems->isNotEmpty())
+        <section class="section-padding border-y border-brand-border bg-brand-card">
+            <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+                <div>
+                    <x-section-heading :title="$sections['systems']->title ?? 'أنظمة جاهزة للتخصيص'" :description="$sections['systems']->content ?? null" />
+                    <x-button href="{{ route('systems') }}" variant="secondary" class="mt-8">كل الأنظمة</x-button>
+                </div>
+                <ul class="grid content-start gap-3 sm:grid-cols-2">
+                    @foreach ($systems as $system)
+                        <li class="flex items-center gap-4 rounded-xl bg-brand-dark px-5 py-4">
+                            <x-tech-icon :name="$system->icon ?? 'squares-2x2'" class="h-6 w-6" />
+                            <span class="font-medium text-brand-white">{{ $system->name }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+    @endif
+
+    @if ($about || $whyUs)
+        <section class="section-padding">
+            <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
+                <div>
+                    <x-section-heading :title="$about?->title ?? $whyUs?->title" :description="$about?->content ?? $whyUs?->content" />
+                    <x-button href="{{ route('about') }}" variant="secondary" class="mt-8">تعرف علينا أكثر</x-button>
+                </div>
+                <dl class="grid content-start gap-x-10 gap-y-8 sm:grid-cols-2">
+                    @foreach (($whyUs?->settings['items'] ?? []) as $item)
+                        <div>
+                            <dt class="text-lg font-semibold text-brand-glow">{{ $item['title'] ?? '' }}</dt>
+                            <dd class="mt-2 leading-7 text-brand-muted">{{ $item['description'] ?? '' }}</dd>
                         </div>
-                        <h2 class="text-xl font-semibold text-white">{{ $service->name }}</h2>
-                        <p class="mt-4 leading-8 text-brand-muted">{{ $service->short_description }}</p>
-                    </article>
-                @endforeach
+                    @endforeach
+                </dl>
             </div>
-            <div class="mt-10 text-center">
-                <x-button href="{{ route('services') }}" variant="secondary">عرض جميع الخدمات</x-button>
-            </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
-    <section class="section-padding">
-        <div class="mx-auto max-w-7xl">
-            <x-section-heading :title="$sections['systems']->title ?? 'أنظمة جاهزة للتخصيص'" :description="$sections['systems']->content ?? null" />
-            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($systems as $system)
-                    <article class="card-tech group transition duration-300 hover:-translate-y-1 hover:border-brand-primary/40">
-                        <x-tech-icon :name="$system->icon ?? 'squares-2x2'" class="h-6 w-6" />
-                        <h2 class="mt-3 text-lg font-semibold text-white">{{ $system->name }}</h2>
-                        <p class="mt-3 text-sm leading-7 text-brand-muted">{{ $system->short_description }}</p>
-                        <a href="{{ route('request-project') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-glow opacity-0 transition group-hover:opacity-100">اطلب نظاماً مشابهاً</a>
-                    </article>
-                @endforeach
+    @if (filled($process?->settings['steps'] ?? null))
+        <section class="section-padding pt-0 lg:pt-0">
+            <div class="mx-auto max-w-7xl">
+                <x-section-heading :title="$process->title" :description="$process->content" />
+                <x-steps :steps="$process->settings['steps']" class="mt-10" />
             </div>
-            <div class="mt-10 text-center">
-                <x-button href="{{ route('systems') }}" variant="secondary">عرض كل الأنظمة</x-button>
-            </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
-    <section class="section-padding">
-        <div class="mx-auto max-w-7xl">
-            <x-section-heading :title="$sections['projects']->title ?? 'نماذج من أعمالنا'" :description="$sections['projects']->content ?? null" />
-            <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                @foreach ($projects as $project)
-                    <article class="card-tech">
-                        <div class="mb-5 flex h-40 items-center justify-center rounded-2xl bg-[radial-gradient(circle_at_top,rgba(85,200,120,0.25),transparent_60%),#07150E] p-6 text-center">
-                            <span class="text-xl font-bold text-brand-glow">{{ $project->name }}</span>
-                        </div>
-                        <h2 class="text-xl font-semibold text-white">{{ $project->name }}</h2>
-                        <p class="mt-3 leading-8 text-brand-muted">{{ $project->short_description }}</p>
-                        <a href="{{ route('projects.show', $project) }}" class="mt-5 inline-flex text-sm font-semibold text-brand-glow">عرض دراسة الحالة</a>
-                    </article>
-                @endforeach
+    @if ($technologies->isNotEmpty())
+        <section class="section-padding pt-0 lg:pt-0">
+            <div class="mx-auto max-w-7xl">
+                <x-section-heading :title="$sections['technologies']->title ?? 'تقنيات موثوقة'" :description="$sections['technologies']->content ?? null" />
+                <ul class="mt-8 flex flex-wrap gap-2" dir="ltr">
+                    @foreach ($technologies as $technology)
+                        <li class="chip">{{ $technology->name }}</li>
+                    @endforeach
+                </ul>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
-    <section class="section-padding">
-        <div class="mx-auto max-w-7xl">
-            <x-section-heading :title="$whyUs?->title" :description="$whyUs?->content" />
-            <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-                @foreach (($whyUs?->settings['items'] ?? []) as $item)
-                    <article class="card-tech">
-                        <h2 class="text-xl font-semibold text-white">{{ $item['title'] }}</h2>
-                        <p class="mt-3 leading-7 text-brand-muted">{{ $item['description'] }}</p>
-                    </article>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding">
-        <div class="mx-auto max-w-7xl">
-            <x-section-heading :title="$process?->title" :description="$process?->content" />
-            <div class="mt-12 grid gap-4 md:grid-cols-3">
-                @foreach (($process?->settings['steps'] ?? []) as $step)
-                    <div class="card-tech">
-                        <span class="text-sm font-bold text-brand-glow">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                        <h2 class="mt-3 text-lg font-semibold text-white">{{ $step }}</h2>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding">
-        <div class="mx-auto max-w-7xl">
-            <x-section-heading :title="$sections['technologies']->title ?? 'تقنيات موثوقة'" :description="$sections['technologies']->content ?? null" />
-            <div class="mt-12 flex flex-wrap justify-center gap-3">
-                @foreach ($technologies as $technology)
-                    <span class="rounded-full border border-brand-border bg-white/5 px-5 py-3 text-sm font-semibold text-brand-muted">{{ $technology->name }}</span>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <section class="section-padding" x-data="{ active: 0 }">
-        <div class="mx-auto max-w-5xl">
-            <x-section-heading :title="$sections['testimonials']->title ?? 'ماذا يقول عملاؤنا؟'" :description="$sections['testimonials']->content ?? null" />
-            <div class="card-tech mt-12">
-                @foreach ($testimonials as $testimonial)
-                    <blockquote x-show="active === {{ $loop->index }}" x-transition class="text-center">
-                        <p class="text-xl leading-10 text-white">“{{ $testimonial->content }}”</p>
-                        <footer class="mt-6 text-brand-muted">{{ $testimonial->company }} - {{ $testimonial->rating }}/5</footer>
-                    </blockquote>
-                @endforeach
-                <div class="mt-8 flex justify-center gap-2">
+    @if ($testimonials->isNotEmpty())
+        <section class="section-padding border-t border-brand-border bg-brand-card">
+            <div class="mx-auto max-w-7xl">
+                <x-section-heading :title="$sections['testimonials']->title ?? 'ماذا يقول عملاؤنا؟'" />
+                <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($testimonials as $testimonial)
-                        <button type="button" x-on:click="active = {{ $loop->index }}" class="h-2.5 w-8 rounded-full bg-brand-primary/30" x-bind:class="{ 'bg-brand-primary': active === {{ $loop->index }} }" aria-label="عرض رأي {{ $loop->iteration }}"></button>
+                        <figure class="rounded-2xl bg-brand-dark p-6">
+                            <blockquote class="leading-8 text-brand-white">{{ $testimonial->content }}</blockquote>
+                            <figcaption class="mt-4 text-sm text-brand-muted">{{ collect([$testimonial->client_name, $testimonial->company])->filter()->implode('، ') }}</figcaption>
+                        </figure>
                     @endforeach
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
-    <section class="section-padding">
-        <div class="mx-auto max-w-4xl">
-            <x-section-heading :title="$sections['faqs']->title ?? 'أسئلة شائعة'" :description="$sections['faqs']->content ?? null" />
-            <div class="mt-12 space-y-4">
-                @foreach ($faqs as $faq)
-                    <div class="card-tech" x-data="{ open: false }">
-                        <button type="button" class="flex w-full items-center justify-between gap-4 text-right" x-on:click="open = ! open">
-                            <span class="text-lg font-semibold text-white">{{ $faq->question }}</span>
-                            <span class="text-brand-glow">+</span>
-                        </button>
-                        <p x-show="open" x-transition class="mt-4 leading-8 text-brand-muted">{{ $faq->answer }}</p>
-                    </div>
-                @endforeach
+    @if ($faqs->isNotEmpty())
+        <section class="section-padding border-t border-brand-border">
+            <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+                <div>
+                    <x-section-heading :title="$sections['faqs']->title ?? 'أسئلة شائعة'" :description="$sections['faqs']->content ?? null" />
+                    <x-button href="{{ route('faqs') }}" variant="secondary" class="mt-8">كل الأسئلة</x-button>
+                </div>
+                <x-faq-list :faqs="$faqs" />
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
-    <section class="section-padding">
-        <div class="mx-auto max-w-5xl rounded-[2rem] border border-brand-border bg-brand-primary/10 p-8 text-center shadow-[0_0_80px_rgba(85,200,120,0.12)] lg:p-14">
-            <h2 class="text-3xl font-bold text-white lg:text-5xl">{{ $cta?->title ?? 'جاهز لتحويل فكرتك إلى نظام؟' }}</h2>
-            <p class="mx-auto mt-5 max-w-2xl leading-8 text-brand-muted">{{ $cta?->content }}</p>
-            <div class="mt-8 flex flex-wrap justify-center gap-4">
-                @foreach (($cta?->buttons ?? []) as $button)
-                    @php
-                        $href = isset($button['route']) && Route::has($button['route']) ? route($button['route']) : ($button['url'] ?? '#');
-                    @endphp
-                    <x-button :href="$href" :variant="$button['variant'] ?? 'primary'">{{ $button['label'] }}</x-button>
-                @endforeach
+    @if ($cta)
+        <section class="section-padding bg-brand-primary text-brand-dark">
+            <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+                <div>
+                    <h2 class="text-3xl font-bold leading-snug lg:text-4xl">{{ $cta->title }}</h2>
+                    <div class="rich mt-3 max-w-2xl text-lg leading-8">{{ rich_text($cta->content) }}</div>
+                </div>
+                <div class="flex shrink-0 flex-wrap gap-3">
+                    <a href="{{ route('request-project') }}" class="inline-flex min-h-[3rem] items-center rounded-xl bg-brand-dark px-6 py-3 font-semibold text-brand-white transition-colors hover:bg-brand-card">طلب مشروع</a>
+                    @if (whatsapp_url())
+                        <a href="{{ whatsapp_url() }}" target="_blank" rel="noopener" class="inline-flex min-h-[3rem] items-center rounded-xl border-2 border-brand-dark px-6 py-3 font-semibold transition-colors hover:bg-brand-dark hover:text-brand-white">تواصل واتساب</a>
+                    @endif
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 @endsection

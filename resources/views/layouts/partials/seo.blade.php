@@ -1,9 +1,7 @@
 @php
     $brandName = __('messages.brand.name');
     $brandNameAr = 'ألفا ويف تك';
-    $contactEmail = 'hello@alphawave.tech';
-    $contactPhone = '+966 50 000 0000';
-    $contactAddress = 'الرياض، المملكة العربية السعودية';
+    $contactEmail = $contactPhone = $contactAddress = null;
 
     try {
         $brandName = setting('general.company_name_en', $brandName);
@@ -15,17 +13,24 @@
         //
     }
 
+    // Inner pages pass their heading, so each page gets its own title in search results.
+    $pageName = $pageName ?? null;
+    $seoDefaults = [
+        'title' => $pageName ? $pageName.' | '.$brandName : setting('seo.seo_title', __('messages.seo.title')),
+        'description' => setting('seo.seo_description', __('messages.seo.description')),
+        'keywords' => setting('seo.seo_keywords', __('messages.seo.keywords')),
+    ];
+
     $siteUrl = url('/');
     $canonical = $canonical ?? url()->current();
-    $title = $title ?? $project->seo_title ?? $page->seo_title ?? __('messages.seo.title');
-    $description = $description ?? $project->seo_description ?? $page->seo_description ?? __('messages.seo.description');
-    $keywords = $keywords ?? $project->seo_keywords ?? $page->seo_keywords ?? __('messages.seo.keywords');
-    $image = $image ?? $project->og_image ?? asset('images/logo.svg');
-    $jsonLdFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT;
+    $title = $title ?? $project->seo_title ?? $page->seo_title ?? $seoDefaults['title'];
+    $description = $description ?? $project->seo_description ?? $page->seo_description ?? $seoDefaults['description'];
+    $keywords = $keywords ?? $project->seo_keywords ?? $page->seo_keywords ?? $seoDefaults['keywords'];
+    $image = $image ?? (isset($project) && $project->og_image ? asset('storage/'.$project->og_image) : null) ?? asset('images/og-cover.jpg');
+    $jsonLdFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
 
     if (isset($project) && method_exists($project, 'getFirstMediaUrl')) {
-        $projectOgImage = $project->getFirstMediaUrl('og_image') ?: $project->getFirstMediaUrl('cover');
-        $image = $projectOgImage ?: $image;
+        $image = $project->og_image ? asset('storage/'.$project->og_image) : ($project->getFirstMediaUrl('og_image') ?: $project->cover_url ?: $image);
     }
 
     $organizationSchema = [
@@ -35,11 +40,12 @@
         'name' => $brandName,
         'alternateName' => $brandNameAr,
         'url' => $siteUrl,
-        'logo' => asset('images/logo.svg'),
+        'logo' => asset('images/logo-mark.png'),
         'email' => $contactEmail,
         'telephone' => $contactPhone,
         'address' => $contactAddress,
     ];
+    $organizationSchema = array_filter($organizationSchema);
 
     $websiteSchema = [
         '@context' => 'https://schema.org',

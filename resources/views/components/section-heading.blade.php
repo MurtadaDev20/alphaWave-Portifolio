@@ -1,22 +1,13 @@
 @props([
-    'eyebrow' => null,
     'title' => null,
     'description' => null,
-    'align' => 'center',
+    'level' => 'h2',
 ])
 
-<div {{ $attributes->merge(['class' => $align === 'right' ? 'max-w-3xl text-right' : 'mx-auto max-w-3xl text-center']) }}>
-    @if ($eyebrow)
-        <p class="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-brand-glow">{{ $eyebrow }}</p>
-    @endif
+<div {{ $attributes->merge(['class' => 'max-w-3xl']) }}>
+    <{{ $level }} class="font-bold leading-snug text-brand-white {{ $level === 'h1' ? 'text-3xl sm:text-4xl lg:text-5xl lg:leading-tight' : 'text-2xl sm:text-3xl lg:text-4xl lg:leading-snug' }}">{{ $title }}</{{ $level }}>
 
-    <h1 class="text-balance text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-        {{ $title }}
-    </h1>
-
-    @if ($description)
-        <p class="mt-5 text-base leading-8 text-brand-muted sm:text-lg">
-            {{ $description }}
-        </p>
+    @if (filled($description))
+        <div class="rich mt-4 max-w-2xl text-base leading-8 text-brand-muted sm:text-lg">{{ rich_text($description) }}</div>
     @endif
 </div>

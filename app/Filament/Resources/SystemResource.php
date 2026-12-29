@@ -30,7 +30,7 @@ class SystemResource extends Resource
                 Forms\Components\TextInput::make('name')->label('الاسم')->required(),
                 Forms\Components\TextInput::make('slug')->label('الرابط المختصر')->required()->unique(ignoreRecord: true),
                 Forms\Components\TextInput::make('icon')->label('الأيقونة'),
-                Forms\Components\FileUpload::make('image')->label('الصورة')->disk('public')->directory('systems')->image(),
+                Forms\Components\FileUpload::make('image')->label('الصورة')->disk('public')->directory('systems')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096),
                 Forms\Components\Textarea::make('short_description')->label('وصف مختصر')->columnSpanFull(),
                 Forms\Components\RichEditor::make('description')->label('الوصف')->columnSpanFull(),
                 Forms\Components\TagsInput::make('features')->label('مميزات مختصرة')->columnSpanFull(),

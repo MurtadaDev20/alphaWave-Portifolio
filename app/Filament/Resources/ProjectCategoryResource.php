@@ -30,7 +30,7 @@ class ProjectCategoryResource extends Resource
                 Forms\Components\TextInput::make('slug')->label('الرابط المختصر')->required()->unique(ignoreRecord: true)->maxLength(255),
                 Forms\Components\Textarea::make('description')->label('الوصف')->columnSpanFull(),
                 Forms\Components\TextInput::make('icon')->label('الأيقونة'),
-                Forms\Components\FileUpload::make('image')->label('الصورة')->disk('public')->directory('project-categories')->image(),
+                Forms\Components\FileUpload::make('image')->label('الصورة')->disk('public')->directory('project-categories')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096),
                 Forms\Components\Toggle::make('is_published')->label('منشور')->default(true),
                 Forms\Components\TextInput::make('sort_order')->label('الترتيب')->numeric()->default(0),
             ]),

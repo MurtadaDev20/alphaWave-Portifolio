@@ -17,7 +17,7 @@ class StoreProjectRequestRequest extends FormRequest
             'website' => ['prohibited'],
             'full_name' => ['required', 'string', 'max:255'],
             'company_name' => ['nullable', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:50'],
+            'phone' => ['required', 'string', 'max:30', 'regex:/^[0-9٠-٩+()\-\s]{7,30}$/u'],
             'whatsapp' => ['nullable', 'string', 'max:50'],
             'email' => ['required', 'email', 'max:255'],
             'project_type' => ['nullable', 'string', 'max:100'],
@@ -40,8 +40,9 @@ class StoreProjectRequestRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'phone.regex' => 'يرجى إدخال رقم هاتف صحيح.',
             'full_name.required' => 'الاسم الكامل مطلوب.',
-            'phone.required' => 'رقم الجوال مطلوب.',
+            'phone.required' => 'رقم الهاتف مطلوب.',
             'email.required' => 'البريد الإلكتروني مطلوب.',
             'email.email' => 'يرجى إدخال بريد إلكتروني صحيح.',
             'idea_description.required' => 'وصف الفكرة أو المشروع مطلوب.',

@@ -18,7 +18,7 @@ class ImagesRelationManager extends RelationManager
     public function form(Form $form): Form
     {
         return $form->schema([
-            Forms\Components\FileUpload::make('path')->label('الصورة')->disk('public')->directory('projects/images')->image()->required(),
+            Forms\Components\FileUpload::make('path')->label('الصورة')->disk('public')->directory('projects/images')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096)->required(),
             Forms\Components\TextInput::make('title')->label('العنوان'),
             Forms\Components\Textarea::make('description')->label('الوصف'),
             Forms\Components\TextInput::make('alt_text')->label('النص البديل'),

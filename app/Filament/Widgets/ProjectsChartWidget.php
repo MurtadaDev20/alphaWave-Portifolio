@@ -10,6 +10,11 @@ class ProjectsChartWidget extends ChartWidget
 {
     protected static ?string $heading = 'طلبات المشاريع حسب الشهر';
 
+    public static function canView(): bool
+    {
+        return auth()->user()?->can('viewAny', ProjectRequest::class) ?? false;
+    }
+
     protected function getData(): array
     {
         $months = collect(range(5, 0))->map(fn (int $monthsAgo): Carbon => now()->startOfMonth()->subMonths($monthsAgo));
@@ -20,8 +25,8 @@ class ProjectsChartWidget extends ChartWidget
                 [
                     'label' => 'طلبات المشاريع',
                     'data' => $counts->all(),
-                    'borderColor' => '#55C878',
-                    'backgroundColor' => '#55C87833',
+                    'borderColor' => '#10C76A',
+                    'backgroundColor' => '#10C76A33',
                 ],
             ],
             'labels' => $months->map(fn (Carbon $month): string => $month->format('Y-m'))->all(),

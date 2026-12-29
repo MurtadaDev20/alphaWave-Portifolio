@@ -32,14 +32,14 @@ class TechnologySeeder extends Seeder
         ];
 
         foreach ($technologies as $index => [$name, $slug, $color]) {
-            Technology::query()->updateOrCreate(
+            Technology::query()->firstOrCreate(
                 ['slug' => $slug],
                 [
                     'name' => $name,
                     'logo' => null,
                     'color' => $color,
                     'url' => null,
-                    'description' => "تقنية نعتمد عليها في بناء حلول مستقرة وقابلة للتوسع ضمن مشاريع ALPHAWAVE TECH.",
+                    'description' => "تقنية نعتمد عليها في بناء حلول مستقرة وقابلة للتوسع ضمن مشاريع ALPHA WAVE TECH.",
                     'sort_order' => $index + 1,
                     'is_published' => true,
                 ],

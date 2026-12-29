@@ -36,6 +36,16 @@ return [
             'throw' => false,
         ],
 
+        // Customer attachments: outside the web root, reachable only through short-lived signed links.
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'url' => env('APP_URL').'/private-files',
+            'visibility' => 'private',
+            'serve' => true,
+            'throw' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

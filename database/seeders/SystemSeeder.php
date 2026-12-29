@@ -45,7 +45,7 @@ class SystemSeeder extends Seeder
         ];
 
         foreach ($systems as $index => [$slug, $name, $short, $icon, $features]) {
-            System::query()->updateOrCreate(
+            System::query()->firstOrCreate(
                 ['slug' => $slug],
                 [
                     'name' => $name,
@@ -59,7 +59,7 @@ class SystemSeeder extends Seeder
                     'is_published' => true,
                     'is_featured' => $index < 12,
                     'sort_order' => $index + 1,
-                    'seo_title' => $name.' | ALPHAWAVE TECH',
+                    'seo_title' => $name.' | ALPHA WAVE TECH',
                     'seo_description' => $short,
                 ],
             );

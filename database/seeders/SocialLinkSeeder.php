@@ -10,15 +10,11 @@ class SocialLinkSeeder extends Seeder
     public function run(): void
     {
         $links = [
-            ['x', 'https://x.com/alphawavetech', 'x-mark'],
-            ['linkedin', 'https://linkedin.com/company/alphawavetech', 'linkedin'],
-            ['instagram', 'https://instagram.com/alphawavetech', 'instagram'],
-            ['facebook', 'https://facebook.com/alphawavetech', 'facebook'],
-            ['youtube', 'https://youtube.com/@alphawavetech', 'youtube'],
+            ['instagram', 'https://www.instagram.com/alph.awave', 'instagram'],
         ];
 
         foreach ($links as $index => [$platform, $url, $icon]) {
-            SocialLink::query()->updateOrCreate(
+            SocialLink::query()->firstOrCreate(
                 ['platform' => $platform],
                 ['url' => $url, 'icon' => $icon, 'is_visible' => true, 'sort_order' => $index + 1],
             );

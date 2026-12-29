@@ -26,13 +26,13 @@ class ProjectSeeder extends Seeder
         ];
 
         foreach ($projects as $index => [$slug, $name, $categorySlug, $featured, $techSlugs, $problem, $solution]) {
-            $project = Project::query()->updateOrCreate(
+            $project = Project::query()->firstOrCreate(
                 ['slug' => $slug],
                 [
                     'category_id' => $categoryIds[$categorySlug] ?? null,
                     'name' => $name,
                     'short_description' => $solution,
-                    'description' => 'مشروع تجريبي يعرض طريقة ALPHAWAVE TECH في تحويل الاحتياج التشغيلي إلى نظام رقمي واضح، آمن، وقابل للتطوير مع تجربة عربية احترافية.',
+                    'description' => 'مشروع تجريبي يعرض طريقة ALPHA WAVE TECH في تحويل الاحتياج التشغيلي إلى نظام رقمي واضح، آمن، وقابل للتطوير مع تجربة عربية احترافية.',
                     'problem' => $problem,
                     'solution' => $solution,
                     'goals' => ['توحيد البيانات', 'تقليل العمل اليدوي', 'رفع جودة التقارير', 'تحسين تجربة المستخدم'],
@@ -42,13 +42,13 @@ class ProjectSeeder extends Seeder
                     'duration' => ($index + 6).' أسابيع',
                     'status' => 'completed',
                     'live_url' => null,
-                    'demo_url' => '#',
+                    'demo_url' => null,
                     'github_url' => null,
                     'is_featured' => $featured,
                     'is_published' => true,
                     'sort_order' => $index + 1,
                     'views_count' => 0,
-                    'seo_title' => $name.' | أعمال ALPHAWAVE TECH',
+                    'seo_title' => $name.' | أعمال ALPHA WAVE TECH',
                     'seo_description' => $solution,
                     'og_image' => null,
                 ],
@@ -57,7 +57,7 @@ class ProjectSeeder extends Seeder
             $project->technologies()->sync(collect($techSlugs)->map(fn (string $slug) => $technologyIds[$slug] ?? null)->filter()->values()->all());
 
             foreach (['تحليل العمليات', 'لوحة تحكم عربية', 'صلاحيات وتقارير', 'جاهزية للتوسع'] as $featureIndex => $feature) {
-                $project->features()->updateOrCreate(
+                $project->features()->firstOrCreate(
                     ['title' => $feature],
                     [
                         'description' => 'ميزة أساسية ضمن '.$name.' تساعد الفريق على إدارة العمل اليومي بكفاءة أعلى.',

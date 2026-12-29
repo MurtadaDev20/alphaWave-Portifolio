@@ -40,28 +40,31 @@ class ProjectList extends Component
 
     public function render(): View
     {
+        $search = addcslashes(mb_substr(trim($this->search), 0, 100), '%_\\');
+        $sort = in_array($this->sort, ['latest', 'featured', 'name', 'oldest'], true) ? $this->sort : 'latest';
+
         $projects = Project::query()
-            ->with(['category', 'technologies'])
+            ->with(['category', 'technologies', 'images'])
             ->published()
-            ->when($this->search !== '', fn ($query) => $query->where(function ($query): void {
-                $query->where('name', 'like', '%'.$this->search.'%')
-                    ->orWhere('short_description', 'like', '%'.$this->search.'%')
-                    ->orWhere('description', 'like', '%'.$this->search.'%');
+            ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search): void {
+                $query->where('name', 'like', '%'.$search.'%')
+                    ->orWhere('short_description', 'like', '%'.$search.'%')
+                    ->orWhere('description', 'like', '%'.$search.'%');
             }))
             ->when($this->category !== '', fn ($query) => $query->whereHas('category', fn ($query) => $query->where('slug', $this->category)))
             ->when($this->technology !== '', fn ($query) => $query->whereHas('technologies', fn ($query) => $query->where('slug', $this->technology)))
             ->when($this->status !== '', fn ($query) => $query->where('status', $this->status))
-            ->when($this->sort === 'featured', fn ($query) => $query->orderByDesc('is_featured')->orderBy('sort_order'))
-            ->when($this->sort === 'name', fn ($query) => $query->orderBy('name'))
-            ->when($this->sort === 'oldest', fn ($query) => $query->oldest())
-            ->when($this->sort === 'latest', fn ($query) => $query->latest())
+            ->when($sort === 'featured', fn ($query) => $query->orderByDesc('is_featured')->orderBy('sort_order'))
+            ->when($sort === 'name', fn ($query) => $query->orderBy('name'))
+            ->when($sort === 'oldest', fn ($query) => $query->oldest())
+            ->when($sort === 'latest', fn ($query) => $query->latest())
             ->paginate(9);
 
         return view('livewire.project-list', [
             'projects' => $projects,
             'categories' => ProjectCategory::query()->published()->ordered()->get(),
             'technologies' => Technology::query()->published()->ordered()->get(),
-            'statuses' => ['completed' => 'مكتمل', 'in_progress' => 'قيد التنفيذ', 'planned' => 'مخطط'],
+            'statuses' => Project::STATUSES,
         ]);
     }
 }

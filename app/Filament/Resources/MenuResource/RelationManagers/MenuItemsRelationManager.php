@@ -23,7 +23,7 @@ class MenuItemsRelationManager extends RelationManager
                 ->searchable()
                 ->preload(),
             Forms\Components\TextInput::make('title')->label('العنوان')->required(),
-            Forms\Components\TextInput::make('url')->label('الرابط'),
+            Forms\Components\TextInput::make('url')->label('الرابط')->rule('regex:~^(https?://|mailto:|tel:|/|#)~i'),
             Forms\Components\TextInput::make('route_name')->label('اسم المسار'),
             Forms\Components\Select::make('target')->label('طريقة الفتح')->options(['_self' => 'نفس النافذة', '_blank' => 'نافذة جديدة'])->default('_self'),
             Forms\Components\TextInput::make('icon')->label('الأيقونة'),
@@ -39,7 +39,7 @@ class MenuItemsRelationManager extends RelationManager
             ->columns([
                 Tables\Columns\TextColumn::make('title')->label('العنوان')->searchable(),
                 Tables\Columns\TextColumn::make('parent.title')->label('العنصر الأب'),
-                Tables\Columns\TextColumn::make('url')->label('الرابط')->limit(35),
+                Tables\Columns\TextColumn::make('url')->label('الرابط')->rule('regex:~^(https?://|mailto:|tel:|/|#)~i')->limit(35),
                 Tables\Columns\IconColumn::make('is_visible')->label('ظاهر')->boolean(),
                 Tables\Columns\TextColumn::make('sort_order')->label('الترتيب')->sortable(),
             ])

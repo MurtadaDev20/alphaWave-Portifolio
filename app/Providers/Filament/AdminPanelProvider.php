@@ -2,12 +2,14 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Support\InitialsAvatarProvider;
 use App\Filament\Widgets\LatestContactMessagesWidget;
 use App\Filament\Widgets\LatestProjectRequestsWidget;
 use App\Filament\Widgets\ProjectsChartWidget;
 use App\Filament\Widgets\QuickActionsWidget;
 use App\Filament\Widgets\StatsOverviewWidget;
 use Filament\Enums\ThemeMode;
+use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -32,18 +34,21 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->brandName('ALPHAWAVE TECH')
-            ->brandLogo(asset('images/logo.svg'))
+            ->brandName('ALPHA WAVE TECH')
+            ->brandLogo(fn () => view('filament.brand'))
+            ->brandLogoHeight('2.25rem')
+            ->favicon(asset('favicon.ico'))
+            ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->darkMode()
             ->defaultThemeMode(ThemeMode::Dark)
-            ->font('IBM Plex Sans Arabic', url: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap')
+            ->font('IBM Plex Sans Arabic', url: asset('fonts/fonts.css'), provider: LocalFontProvider::class)
             ->sidebarCollapsibleOnDesktop()
             ->spa()
             ->login()
             ->colors([
-                'primary' => Color::hex('#55C878'),
-                'success' => Color::hex('#77E39A'),
-                'gray' => Color::Slate,
+                'primary' => Color::hex('#10C76A'),
+                'success' => Color::hex('#7CF5B5'),
+                'gray' => Color::Neutral,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')

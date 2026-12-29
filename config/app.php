@@ -65,7 +65,10 @@ return [
     |
     */
 
-    'timezone' => env('APP_TIMEZONE', 'UTC'),
+    // Comma separated proxy/CDN addresses allowed to set X-Forwarded-* headers.
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    'timezone' => env('APP_TIMEZONE', 'Asia/Baghdad'),
 
     /*
     |--------------------------------------------------------------------------

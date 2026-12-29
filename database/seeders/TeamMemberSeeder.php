@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 
 class TeamMemberSeeder extends Seeder
 {
+    /** Sample content only: hidden until it is replaced with real entries from the panel. */
     public function run(): void
     {
         $members = [
@@ -17,17 +18,17 @@ class TeamMemberSeeder extends Seeder
         ];
 
         foreach ($members as $index => [$name, $jobTitle, $skills]) {
-            TeamMember::query()->updateOrCreate(
+            TeamMember::query()->firstOrCreate(
                 ['name' => $name],
                 [
                     'job_title' => $jobTitle,
                     'photo' => null,
-                    'bio' => 'عضو ضمن فريق ALPHAWAVE TECH يساهم في تحويل المتطلبات إلى حلول رقمية مستقرة وسهلة الاستخدام.',
+                    'bio' => 'عضو ضمن فريق ALPHA WAVE TECH يساهم في تحويل المتطلبات إلى حلول رقمية مستقرة وسهلة الاستخدام.',
                     'skills' => $skills,
                     'social_links' => [],
                     'email' => null,
                     'sort_order' => $index + 1,
-                    'is_published' => true,
+                    'is_published' => false,
                 ],
             );
         }

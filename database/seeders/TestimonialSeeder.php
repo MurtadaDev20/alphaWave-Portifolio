@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 
 class TestimonialSeeder extends Seeder
 {
+    /** Sample content only: hidden until it is replaced with real entries from the panel. */
     public function run(): void
     {
         $items = [
@@ -18,14 +19,14 @@ class TestimonialSeeder extends Seeder
         ];
 
         foreach ($items as $index => [$company, $content]) {
-            Testimonial::query()->updateOrCreate(
+            Testimonial::query()->firstOrCreate(
                 ['company' => $company],
                 [
                     'client_name' => 'ممثل '.$company,
                     'avatar' => null,
                     'content' => $content,
                     'rating' => 5,
-                    'is_published' => true,
+                    'is_published' => false,
                     'sort_order' => $index + 1,
                 ],
             );

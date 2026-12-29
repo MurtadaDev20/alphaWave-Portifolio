@@ -28,7 +28,7 @@ class ServiceSeeder extends Seeder
         ];
 
         foreach ($services as $index => [$slug, $name, $icon, $short, $features]) {
-            Service::query()->updateOrCreate(
+            Service::query()->firstOrCreate(
                 ['slug' => $slug],
                 [
                     'name' => $name,
@@ -40,15 +40,10 @@ class ServiceSeeder extends Seeder
                     'is_published' => true,
                     'show_on_homepage' => true,
                     'sort_order' => $index + 1,
-                    'seo_title' => $name.' | ALPHAWAVE TECH',
+                    'seo_title' => $name.' | ALPHA WAVE TECH',
                     'seo_description' => $short,
                 ],
             );
         }
-
-        // Hide legacy demo services that are not part of the official catalog.
-        Service::query()
-            ->whereNotIn('slug', collect($services)->pluck(0)->all())
-            ->update(['is_published' => false, 'show_on_homepage' => false]);
     }
 }

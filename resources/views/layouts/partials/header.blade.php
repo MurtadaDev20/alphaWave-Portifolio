@@ -24,29 +24,29 @@
     }
 @endphp
 
-<header x-data="{ open: false }" class="sticky top-0 z-50 border-b border-brand-border bg-brand-dark/80 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="{{ __('messages.brand.name') }}">
-            <img src="{{ asset('images/logo.svg') }}" alt="{{ __('messages.brand.name') }}" class="h-11 w-auto">
+<header x-data="{ open: false }" x-on:keydown.escape.window="open = false" class="sticky top-0 z-50 border-b border-brand-border bg-brand-dark/95 backdrop-blur">
+    <div class="mx-auto flex max-w-[84rem] items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <a href="{{ route('home') }}" class="flex items-center gap-3" aria-label="ALPHA WAVE TECH، الصفحة الرئيسية">
+            <x-logo />
         </a>
 
-        <nav class="hidden items-center gap-7 lg:flex" aria-label="التنقل الرئيسي">
+        <nav class="hidden items-center gap-6 xl:gap-7 xl:flex" aria-label="التنقل الرئيسي">
             @foreach ($navItems as $item)
                 @php
-                    $href = ! empty($item['route']) && Route::has($item['route']) ? route($item['route']) : ($item['url'] ?? '#');
-                    $active = ! empty($item['route']) && request()->routeIs($item['route']);
+                    $href = ! empty($item['route']) && Route::has($item['route']) ? route($item['route']) : safe_url($item['url'] ?? null);
+                    $active = ! empty($item['route']) && request()->routeIs($item['route'], str_replace('.index', '.*', $item['route']));
                 @endphp
                 <a
                     href="{{ $href }}"
-                    target="{{ $item['target'] ?? '_self' }}"
-                    class="text-sm font-medium transition hover:text-brand-glow {{ $active ? 'text-brand-glow' : 'text-brand-muted' }}"
+                    target="{{ $item['target'] ?? '_self' }}" rel="noopener"
+                    class="whitespace-nowrap text-base font-medium transition hover:text-brand-glow {{ $active ? 'text-brand-glow' : 'text-brand-muted' }}"
                 >
                     {{ $item['label'] }}
                 </a>
             @endforeach
         </nav>
 
-        <div class="hidden items-center gap-3 lg:flex">
+        <div class="hidden items-center gap-3 xl:flex">
             <x-button href="{{ route('request-project') }}">
                 {{ __('messages.nav.request_project') }}
             </x-button>
@@ -54,7 +54,7 @@
 
         <button
             type="button"
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-border text-brand-muted lg:hidden"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-border text-brand-white xl:hidden"
             x-on:click="open = ! open"
             x-bind:aria-expanded="open.toString()"
             aria-controls="mobile-menu"
@@ -75,14 +75,14 @@
         x-cloak
         x-show="open"
         x-transition
-        class="border-t border-brand-border bg-brand-dark/95 px-4 pb-5 pt-2 lg:hidden"
+        class="border-t border-brand-border bg-brand-dark/95 px-4 pb-5 pt-2 xl:hidden"
     >
         <nav class="grid gap-2" aria-label="تنقل الجوال">
             @foreach ($navItems as $item)
                 @php
-                    $href = ! empty($item['route']) && Route::has($item['route']) ? route($item['route']) : ($item['url'] ?? '#');
+                    $href = ! empty($item['route']) && Route::has($item['route']) ? route($item['route']) : safe_url($item['url'] ?? null);
                 @endphp
-                <a href="{{ $href }}" target="{{ $item['target'] ?? '_self' }}" class="rounded-2xl px-4 py-3 text-sm font-medium text-brand-muted transition hover:bg-white/5 hover:text-brand-glow">
+                <a href="{{ $href }}" target="{{ $item['target'] ?? '_self' }}" rel="noopener" class="rounded-2xl px-4 py-3 text-base font-medium text-brand-white transition hover:bg-white/5 hover:text-brand-glow">
                     {{ $item['label'] }}
                 </a>
             @endforeach

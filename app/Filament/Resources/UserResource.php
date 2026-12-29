@@ -9,7 +9,9 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class UserResource extends Resource
 {
@@ -26,8 +28,8 @@ class UserResource extends Resource
             Forms\Components\Section::make('بيانات المستخدم')->columns(2)->schema([
                 Forms\Components\TextInput::make('name')->label('الاسم')->required(),
                 Forms\Components\TextInput::make('email')->label('البريد الإلكتروني')->email()->required()->unique(ignoreRecord: true),
-                Forms\Components\TextInput::make('password')->label('كلمة المرور')->password()->dehydrateStateUsing(fn (?string $state): ?string => filled($state) ? Hash::make($state) : null)->dehydrated(fn (?string $state): bool => filled($state))->required(fn (string $operation): bool => $operation === 'create'),
-                Forms\Components\Select::make('roles')->label('الأدوار')->relationship('roles', 'name')->multiple()->preload()->searchable(),
+                Forms\Components\TextInput::make('password')->label('كلمة المرور')->password()->revealable()->rule(Password::min(10)->letters()->numbers())->dehydrateStateUsing(fn (?string $state): ?string => filled($state) ? Hash::make($state) : null)->dehydrated(fn (?string $state): bool => filled($state))->required(fn (string $operation): bool => $operation === 'create'),
+                Forms\Components\Select::make('roles')->label('الأدوار')->relationship('roles', 'name', fn (Builder $query): Builder => auth()->user()->hasRole('super_admin') ? $query : $query->where('name', '!=', 'super_admin'))->visible(fn (): bool => auth()->user()->hasRole('super_admin'))->multiple()->preload()->searchable(),
             ]),
         ]);
     }
@@ -45,11 +47,6 @@ class UserResource extends Resource
                 Tables\Actions\ViewAction::make()->label('عرض'),
                 Tables\Actions\EditAction::make()->label('تعديل'),
                 Tables\Actions\DeleteAction::make()->label('حذف'),
-            ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make()->label('حذف'),
-                ]),
             ]);
     }
 

@@ -9,12 +9,12 @@ class MenuSeeder extends Seeder
 {
     public function run(): void
     {
-        $header = Menu::query()->updateOrCreate(
+        $header = Menu::query()->firstOrCreate(
             ['location' => 'header'],
             ['name' => 'القائمة الرئيسية', 'is_active' => true],
         );
 
-        $footer = Menu::query()->updateOrCreate(
+        $footer = Menu::query()->firstOrCreate(
             ['location' => 'footer'],
             ['name' => 'روابط التذييل', 'is_active' => true],
         );
@@ -40,14 +40,14 @@ class MenuSeeder extends Seeder
         ];
 
         foreach ($headerItems as $index => [$title, $route, $url]) {
-            $header->allItems()->updateOrCreate(
+            $header->allItems()->firstOrCreate(
                 ['title' => $title],
                 ['route_name' => $route, 'url' => $url, 'target' => '_self', 'is_visible' => true, 'sort_order' => $index + 1],
             );
         }
 
         foreach ($footerItems as $index => [$title, $route, $url]) {
-            $footer->allItems()->updateOrCreate(
+            $footer->allItems()->firstOrCreate(
                 ['title' => $title],
                 ['route_name' => $route, 'url' => $url, 'target' => '_self', 'is_visible' => true, 'sort_order' => $index + 1],
             );

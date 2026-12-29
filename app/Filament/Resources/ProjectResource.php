@@ -64,7 +64,7 @@ class ProjectResource extends Resource
                 Forms\Components\TextInput::make('seo_title')->label('عنوان SEO'),
                 Forms\Components\Textarea::make('seo_description')->label('وصف SEO'),
                 Forms\Components\TextInput::make('seo_keywords')->label('كلمات SEO'),
-                Forms\Components\FileUpload::make('og_image')->label('صورة المشاركة')->disk('public')->directory('projects/seo')->image(),
+                Forms\Components\FileUpload::make('og_image')->label('صورة المشاركة')->disk('public')->directory('projects/seo')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096),
             ]),
         ]);
     }

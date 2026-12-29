@@ -19,7 +19,7 @@ class ProjectCategorySeeder extends Seeder
         ];
 
         foreach ($categories as $index => [$slug, $name, $description, $icon]) {
-            ProjectCategory::query()->updateOrCreate(
+            ProjectCategory::query()->firstOrCreate(
                 ['slug' => $slug],
                 compact('name', 'description', 'icon') + ['image' => null, 'is_published' => true, 'sort_order' => $index + 1],
             );

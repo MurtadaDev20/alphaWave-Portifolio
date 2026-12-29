@@ -1,36 +1,31 @@
-@extends('layouts.app')
+@extends('layouts.app', ['pageName' => __('messages.pages.systems')])
 
 @section('content')
-    <section class="section-padding">
+    <section class="page-top">
         <div class="mx-auto max-w-7xl">
             <x-breadcrumb :items="[['label' => __('messages.pages.systems')]]" class="mb-8" />
-            <x-section-heading
-                :title="__('messages.pages.systems')"
-                :description="'حلول وأنظمة داخلية لإدارة العمليات، الطلبات، العملاء، والتقارير.'"
-            />
+            <x-section-heading level="h1" :title="__('messages.pages.systems')" :description="'أنظمة لإدارة العمليات والطلبات والعملاء والتقارير، نخصصها حسب شغلك.'" />
+
             <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($systems as $system)
                     <article class="card-tech">
-                        <div class="flex items-center justify-between gap-4">
-                            <x-tech-icon :name="$system->icon ?? 'squares-2x2'" class="h-6 w-6" />
-                            @if ($system->is_featured)
-                                <span class="rounded-full bg-brand-primary/10 px-3 py-1 text-xs text-brand-glow">مميز</span>
-                            @endif
-                        </div>
-                        <h2 class="mt-4 text-xl font-semibold text-white">{{ $system->name }}</h2>
-                        <p class="mt-4 leading-8 text-brand-muted">{{ $system->short_description }}</p>
-                        <ul class="mt-5 space-y-2 text-sm text-brand-muted">
+                        <x-tech-icon :name="$system->icon ?? 'squares-2x2'" class="h-8 w-8" />
+                        <h2 class="mt-4 text-xl font-semibold text-brand-white">{{ $system->name }}</h2>
+                        <p class="mt-3 leading-7 text-brand-muted">{{ $system->short_description }}</p>
+                        <ul class="mt-5 flex flex-wrap gap-2">
                             @foreach (($system->features ?? []) as $feature)
-                                <li>• {{ $feature }}</li>
+                                <li class="chip">{{ $feature }}</li>
                             @endforeach
                         </ul>
                     </article>
                 @endforeach
             </div>
-            <div class="card-tech mt-12 text-center">
-                <h2 class="text-2xl font-semibold text-white">تحتاج نظاماً مشابهاً؟</h2>
-                <p class="mx-auto mt-3 max-w-2xl leading-8 text-brand-muted">أرسل لنا طبيعة العمل وسنقترح نسخة مناسبة من النظام مع مراحل تنفيذ واضحة.</p>
-                <x-button href="{{ route('request-project') }}" class="mt-6">اطلب نظامك</x-button>
+            <div class="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl bg-brand-card p-8 sm:flex-row sm:items-center">
+                <div>
+                    <h2 class="text-2xl font-semibold text-brand-white">تحتاج نظاماً مشابهاً؟</h2>
+                    <p class="mt-2 leading-8 text-brand-muted">أرسل لنا طبيعة عملك ونقترح نسخة مناسبة مع مراحل تنفيذ واضحة.</p>
+                </div>
+                <x-button href="{{ route('request-project') }}" class="shrink-0">اطلب مشروعك</x-button>
             </div>
         </div>
     </section>

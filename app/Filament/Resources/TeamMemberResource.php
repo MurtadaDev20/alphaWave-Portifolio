@@ -28,7 +28,7 @@ class TeamMemberResource extends Resource
             Forms\Components\Section::make('البيانات')->columns(2)->schema([
                 Forms\Components\TextInput::make('name')->label('الاسم')->required(),
                 Forms\Components\TextInput::make('job_title')->label('المسمى الوظيفي')->required(),
-                Forms\Components\FileUpload::make('photo')->label('الصورة')->disk('public')->directory('team')->image(),
+                Forms\Components\FileUpload::make('photo')->label('الصورة')->disk('public')->directory('team')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096),
                 Forms\Components\Textarea::make('bio')->label('نبذة')->columnSpanFull(),
                 Forms\Components\TagsInput::make('skills')->label('المهارات')->columnSpanFull(),
                 Forms\Components\KeyValue::make('social_links')->label('روابط التواصل')->keyLabel('المنصة')->valueLabel('الرابط')->columnSpanFull(),

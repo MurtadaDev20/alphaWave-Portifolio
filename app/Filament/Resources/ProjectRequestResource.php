@@ -49,7 +49,7 @@ class ProjectRequestResource extends Resource
                 Forms\Components\TextInput::make('budget')->label('الميزانية'),
                 Forms\Components\TextInput::make('timeline')->label('المدة المتوقعة'),
                 Forms\Components\TextInput::make('preferred_contact')->label('طريقة التواصل المفضلة'),
-                Forms\Components\FileUpload::make('attachment_path')->label('المرفق')->disk('public')->directory('project-requests'),
+                Forms\Components\FileUpload::make('attachment_path')->label('المرفق')->disk('private')->visibility('private')->directory('project-requests')->acceptedFileTypes(['application/pdf', 'image/jpeg', 'image/png', 'image/webp'])->maxSize(10240)->downloadable(),
             ]),
             Forms\Components\Section::make('إدارة الطلب')->columns(2)->schema([
                 Forms\Components\Select::make('status')->label('الحالة')->options([
@@ -101,8 +101,8 @@ class ProjectRequestResource extends Resource
             ->actions([
                 Tables\Actions\ViewAction::make()->label('عرض'),
                 Tables\Actions\EditAction::make()->label('تعديل الحالة'),
-                Tables\Actions\Action::make('toggleImportant')->label('تمييز')->icon('heroicon-o-star')->action(fn (ProjectRequest $record) => $record->update(['is_important' => ! $record->is_important])),
-                Tables\Actions\Action::make('whatsapp')->label('واتساب')->icon('heroicon-o-chat-bubble-left-right')->url(fn (ProjectRequest $record): ?string => $record->whatsapp || $record->phone ? 'https://wa.me/'.preg_replace('/\D+/', '', $record->whatsapp ?: $record->phone) : null)->openUrlInNewTab(),
+                Tables\Actions\Action::make('toggleImportant')->label('تمييز')->authorize('update')->icon('heroicon-o-star')->action(fn (ProjectRequest $record) => $record->update(['is_important' => ! $record->is_important])),
+                Tables\Actions\Action::make('whatsapp')->label('واتساب')->icon('heroicon-o-chat-bubble-left-right')->url(fn (ProjectRequest $record): ?string => whatsapp_url($record->whatsapp ?: $record->phone))->openUrlInNewTab(),
                 Tables\Actions\DeleteAction::make()->label('حذف'),
                 Tables\Actions\RestoreAction::make()->label('استعادة'),
                 Tables\Actions\ForceDeleteAction::make()->label('حذف نهائي'),

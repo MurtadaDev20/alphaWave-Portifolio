@@ -13,6 +13,11 @@ class LatestProjectRequestsWidget extends BaseWidget
     protected static ?string $heading = 'أحدث طلبات المشاريع';
     protected int|string|array $columnSpan = 'full';
 
+    public static function canView(): bool
+    {
+        return auth()->user()?->can('viewAny', ProjectRequest::class) ?? false;
+    }
+
     public function table(Table $table): Table
     {
         return $table

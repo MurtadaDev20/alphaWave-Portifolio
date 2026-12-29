@@ -1,7 +1,3 @@
 User-agent: *
-Allow: /
 Disallow: /admin
 Disallow: /livewire
-Sitemap: /sitemap.xml
-User-agent: *
-Disallow:

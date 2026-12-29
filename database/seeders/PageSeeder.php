@@ -11,13 +11,13 @@ class PageSeeder extends Seeder
     public function run(): void
     {
         $pages = [
-            ['about', 'من نحن', 'نحن ALPHAWAVE TECH، فريق يصمم ويبني أنظمة رقمية عملية للشركات التي تريد تشغيل أعمالها بوضوح وكفاءة.', 'about'],
+            ['about', 'من نحن', 'نحن ALPHA WAVE TECH، فريق يصمم ويبني أنظمة رقمية عملية للشركات التي تريد تشغيل أعمالها بوضوح وكفاءة.', 'about'],
             ['privacy', 'سياسة الخصوصية', 'نحترم خصوصيتك ونستخدم بيانات النماذج فقط للتواصل حول طلبك أو تقديم الخدمة المطلوبة. لا نبيع بياناتك لأي طرف ثالث.', 'privacy'],
-            ['terms', 'الشروط والأحكام', 'استخدامك لموقع ALPHAWAVE TECH يعني موافقتك على أن المحتوى تعريفي، وأن عروض الأسعار والالتزامات النهائية تصدر ضمن اتفاق مستقل لكل مشروع.', 'terms'],
+            ['terms', 'الشروط والأحكام', 'استخدامك لموقع ALPHA WAVE TECH يعني موافقتك على أن المحتوى تعريفي، وأن عروض الأسعار والالتزامات النهائية تصدر ضمن اتفاق مستقل لكل مشروع.', 'terms'],
         ];
 
         foreach ($pages as $index => [$slug, $title, $content, $template]) {
-            Page::query()->updateOrCreate(
+            Page::query()->firstOrCreate(
                 ['slug' => $slug],
                 [
                     'title' => $title,
@@ -26,14 +26,14 @@ class PageSeeder extends Seeder
                     'template' => $template,
                     'is_published' => true,
                     'sort_order' => $index + 1,
-                    'seo_title' => $title.' | ALPHAWAVE TECH',
+                    'seo_title' => $title.' | ALPHA WAVE TECH',
                     'seo_description' => mb_substr($content, 0, 150),
                 ],
             );
         }
 
         foreach ($this->homeSections() as $index => $section) {
-            PageSection::query()->updateOrCreate(
+            PageSection::query()->firstOrCreate(
                 ['page_id' => null, 'key' => $section['key']],
                 $section + ['is_visible' => true, 'sort_order' => $index + 1],
             );
@@ -51,9 +51,9 @@ class PageSeeder extends Seeder
                 'buttons' => [
                     ['label' => 'ابدأ مشروعك', 'route' => 'request-project', 'variant' => 'primary'],
                     ['label' => 'استعرض المشاريع', 'route' => 'projects.index', 'variant' => 'secondary'],
-                    ['label' => 'تواصل واتساب', 'url' => 'https://wa.me/966500000000', 'variant' => 'secondary'],
+                    ['label' => 'تواصل واتساب', 'url' => 'https://wa.me/9647845230250', 'variant' => 'secondary'],
                 ],
-                'settings' => ['badge' => 'ALPHAWAVE TECH', 'network_bg' => true],
+                'settings' => ['badge' => 'ALPHA WAVE TECH', 'network_bg' => true],
             ],
             [
                 'key' => 'about',
@@ -68,7 +68,7 @@ class PageSeeder extends Seeder
             ['key' => 'projects', 'title' => 'نماذج من أعمالنا', 'subtitle' => 'حلول عملية قابلة للقياس', 'content' => 'مشاريع توضّح طريقة تحويل المشكلة التشغيلية إلى منصة رقمية واضحة.', 'buttons' => [], 'settings' => []],
             [
                 'key' => 'why_us',
-                'title' => 'لماذا تختار ALPHAWAVE TECH؟',
+                'title' => 'لماذا تختار ALPHA WAVE TECH؟',
                 'subtitle' => 'جودة في القرار قبل جودة الكود',
                 'content' => 'نوازن بين سرعة الإنجاز، وضوح التجربة، واستقرار البنية.',
                 'buttons' => [],
@@ -97,7 +97,7 @@ class PageSeeder extends Seeder
                 'content' => 'أرسل تفاصيل مشروعك وسنعود لك بخطة مبدئية ونطاق تنفيذ مناسب.',
                 'buttons' => [
                     ['label' => 'طلب مشروع', 'route' => 'request-project', 'variant' => 'primary'],
-                    ['label' => 'تواصل واتساب', 'url' => 'https://wa.me/966500000000', 'variant' => 'secondary'],
+                    ['label' => 'تواصل واتساب', 'url' => 'https://wa.me/9647845230250', 'variant' => 'secondary'],
                 ],
                 'settings' => [],
             ],

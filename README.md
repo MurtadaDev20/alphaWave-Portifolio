@@ -1,14 +1,14 @@
-# ALPHAWAVE TECH Laravel Portfolio
+# ALPHA WAVE TECH Laravel Portfolio
 
 ## العربية
 
 ### نظرة عامة
 
-مشروع `ALPHAWAVE TECH` هو موقع بورتفوليو عربي مبني بـ Laravel لعرض خدمات الشركة، الأنظمة الجاهزة للتخصيص، الأعمال السابقة، الاستضافة، آلية العمل، الأسئلة الشائعة، ونماذج التواصل وطلب المشاريع. يحتوي المشروع على لوحة إدارة Filament لإدارة المحتوى والإعدادات، مع دعم SEO، خريطة موقع XML، رؤوس حماية أساسية، وتتبع زيارات خفيف للصفحات.
+مشروع `ALPHA WAVE TECH` هو موقع بورتفوليو عربي مبني بـ Laravel لعرض خدمات الشركة، الأنظمة الجاهزة للتخصيص، الأعمال السابقة، الاستضافة، آلية العمل، الأسئلة الشائعة، ونماذج التواصل وطلب المشاريع. يحتوي المشروع على لوحة إدارة Filament لإدارة المحتوى والإعدادات، مع دعم SEO، خريطة موقع XML، رؤوس حماية أساسية، وتتبع زيارات خفيف للصفحات.
 
 ### التقنيات المستخدمة
 
-- Laravel 11 و PHP 8.2+
+- Laravel 12 و PHP 8.2+
 - MySQL أو MariaDB
 - Filament 3 لإدارة المحتوى
 - Livewire 3
@@ -45,12 +45,12 @@ php artisan serve
 اضبط القيم الأساسية في `.env` حسب بيئتك:
 
 ```dotenv
-APP_NAME="ALPHAWAVE TECH"
-APP_ENV=local
-APP_DEBUG=true
+APP_NAME="ALPHA WAVE TECH"
+APP_ENV=production
+APP_DEBUG=false
 APP_URL=https://alphawave.tech
 APP_LOCALE=ar
-APP_TIMEZONE=Asia/Riyadh
+APP_TIMEZONE=Asia/Baghdad
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -74,10 +74,13 @@ php artisan view:cache
 
 ### بيانات المدير
 
-- البريد: `admin@alphawave.tech`
-- كلمة المرور: `Admin@12345`
+لا توجد كلمة مرور افتراضية. أمر `migrate --seed` يطبع كلمة مرور عشوائية مرة واحدة، أو حدد `ADMIN_EMAIL` و `ADMIN_PASSWORD` في `.env` قبل التشغيل.
 
-غيّر كلمة المرور فوراً بعد أول دخول في أي بيئة عامة.
+لتغيير كلمة المرور (وبريد الدخول إن أردت):
+
+```bash
+php artisan alphawave:admin admin@alphawave.tech --rename=new@example.com
+```
 
 ### النشر على Linux
 
@@ -194,11 +197,11 @@ sudo chmod -R ug+rwx storage bootstrap/cache
 
 ### Project Overview
 
-`ALPHAWAVE TECH` is an Arabic Laravel portfolio website for a technology company. It presents services, customizable systems, projects, hosting, process, FAQs, contact, and project request flows. The app includes a Filament admin panel, SEO metadata, XML sitemap, basic security headers, honeypot form protection, and lightweight visitor tracking.
+`ALPHA WAVE TECH` is an Arabic Laravel portfolio website for a technology company. It presents services, customizable systems, projects, hosting, process, FAQs, contact, and project request flows. The app includes a Filament admin panel, SEO metadata, XML sitemap, basic security headers, honeypot form protection, and lightweight visitor tracking.
 
 ### Tech Stack
 
-- Laravel 11 and PHP 8.2+
+- Laravel 12 and PHP 8.2+
 - MySQL or MariaDB
 - Filament 3
 - Livewire 3
@@ -235,12 +238,12 @@ Open `http://localhost:8000`. The admin panel is usually available at `/admin`.
 Update `.env` for your environment:
 
 ```dotenv
-APP_NAME="ALPHAWAVE TECH"
+APP_NAME="ALPHA WAVE TECH"
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://alphawave.tech
 APP_LOCALE=ar
-APP_TIMEZONE=Asia/Riyadh
+APP_TIMEZONE=Asia/Baghdad
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
@@ -264,10 +267,7 @@ php artisan view:cache
 
 ### Admin Credentials
 
-- Email: `admin@alphawave.tech`
-- Password: `Admin@12345`
-
-Change the password immediately after first login on any public environment.
+There is no default password. `migrate --seed` prints a random one once, or set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` first. Change it later with `php artisan alphawave:admin <email> [--rename=<new email>]`.
 
 ### Linux Deployment
 

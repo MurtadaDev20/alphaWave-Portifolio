@@ -20,6 +20,14 @@ class Project extends Model implements HasMedia
     use InteractsWithMedia;
     use SoftDeletes;
 
+    public const STATUSES = [
+        'planning' => 'تخطيط',
+        'in_progress' => 'قيد التنفيذ',
+        'completed' => 'مكتمل',
+        'on_hold' => 'متوقف مؤقتاً',
+        'archived' => 'مؤرشف',
+    ];
+
     protected $fillable = [
         'category_id',
         'name',
@@ -52,6 +60,8 @@ class Project extends Model implements HasMedia
         'og_image',
     ];
 
+    protected $hidden = ['demo_username', 'demo_password'];
+
     protected function casts(): array
     {
         return [
@@ -79,6 +89,19 @@ class Project extends Model implements HasMedia
     public function primaryImage(): HasOne
     {
         return $this->hasOne(ProjectImage::class)->where('is_primary', true);
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUSES[$this->status] ?? (string) $this->status;
+    }
+
+    /** Best available public picture: primary image, first image, then media-library cover. */
+    public function getCoverUrlAttribute(): ?string
+    {
+        $path = ($this->images->firstWhere('is_primary', true) ?? $this->images->first())?->path;
+
+        return $path ? asset('storage/'.$path) : ($this->getFirstMediaUrl('cover') ?: null);
     }
 
     public function features(): HasMany

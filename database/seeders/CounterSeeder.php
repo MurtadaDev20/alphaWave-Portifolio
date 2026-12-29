@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 
 class CounterSeeder extends Seeder
 {
+    /** Sample numbers only: hidden until they are replaced with real ones from the panel. */
     public function run(): void
     {
         $counters = [
@@ -18,9 +19,9 @@ class CounterSeeder extends Seeder
         ];
 
         foreach ($counters as $index => [$key, $label, $value, $suffix, $icon]) {
-            Counter::query()->updateOrCreate(
+            Counter::query()->firstOrCreate(
                 ['key' => $key],
-                compact('label', 'value', 'suffix', 'icon') + ['is_visible' => true, 'sort_order' => $index + 1],
+                compact('label', 'value', 'suffix', 'icon') + ['is_visible' => false, 'sort_order' => $index + 1],
             );
         }
     }

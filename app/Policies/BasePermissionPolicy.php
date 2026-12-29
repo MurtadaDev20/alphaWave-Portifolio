@@ -38,6 +38,22 @@ abstract class BasePermissionPolicy
         return $this->allows($user, 'delete');
     }
 
+    // Filament treats a missing *Any method as "allowed", so bulk actions need these.
+    public function deleteAny(User $user): bool
+    {
+        return $this->allows($user, 'delete');
+    }
+
+    public function restoreAny(User $user): bool
+    {
+        return $this->allows($user, 'restore');
+    }
+
+    public function forceDeleteAny(User $user): bool
+    {
+        return $this->allows($user, 'force_delete');
+    }
+
     public function restore(User $user): bool
     {
         return $this->allows($user, 'restore');

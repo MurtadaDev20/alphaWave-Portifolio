@@ -30,7 +30,7 @@ class PageResource extends Resource
                 Forms\Components\TextInput::make('title')->label('العنوان')->required(),
                 Forms\Components\TextInput::make('slug')->label('الرابط المختصر')->required()->unique(ignoreRecord: true),
                 Forms\Components\RichEditor::make('content')->label('المحتوى')->columnSpanFull(),
-                Forms\Components\FileUpload::make('cover_image')->label('صورة الغلاف')->disk('public')->directory('pages')->image(),
+                Forms\Components\FileUpload::make('cover_image')->label('صورة الغلاف')->disk('public')->directory('pages')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096),
                 Forms\Components\TextInput::make('template')->label('القالب')->default('default'),
                 Forms\Components\Toggle::make('is_published')->label('منشور')->default(true),
                 Forms\Components\TextInput::make('sort_order')->label('الترتيب')->numeric()->default(0),

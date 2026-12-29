@@ -20,7 +20,7 @@ class ProjectRequestController extends Controller
     {
         $reference = $this->generateReference();
 
-        ProjectRequest::query()->create($request->validated() + [
+        $projectRequest = ProjectRequest::query()->create($request->validated() + [
             'reference_number' => $reference,
             'status' => 'new',
             'ip_address' => $request->ip(),
@@ -30,7 +30,14 @@ class ProjectRequestController extends Controller
             'has_hosting' => $request->boolean('has_hosting'),
         ]);
 
-        return back()->with('success', 'تم استلام طلب مشروعك بنجاح. رقم الطلب: '.$reference);
+        $whatsappLink = $projectRequest->whatsappLink();
+
+        return back()->with([
+            'success' => $whatsappLink
+                ? 'سجلنا طلبك برقم '.$reference.'. اضغط إرسال داخل واتساب حتى يوصلنا.'
+                : 'تم استلام طلب مشروعك بنجاح. رقم الطلب: '.$reference,
+            'whatsapp_link' => $whatsappLink,
+        ]);
     }
 
     private function generateReference(): string

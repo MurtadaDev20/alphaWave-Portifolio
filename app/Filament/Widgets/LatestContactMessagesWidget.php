@@ -13,6 +13,11 @@ class LatestContactMessagesWidget extends BaseWidget
     protected static ?string $heading = 'أحدث رسائل التواصل';
     protected int|string|array $columnSpan = 'full';
 
+    public static function canView(): bool
+    {
+        return auth()->user()?->can('viewAny', ContactMessage::class) ?? false;
+    }
+
     public function table(Table $table): Table
     {
         return $table

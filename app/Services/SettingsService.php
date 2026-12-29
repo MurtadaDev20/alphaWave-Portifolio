@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Cache;
 
 class SettingsService
 {
-    private const CACHE_KEY = 'alphawave.settings';
+    public const CACHE_KEY = 'alphawave.settings';
 
     public function get(string $key, mixed $default = null): mixed
     {
@@ -17,7 +17,16 @@ class SettingsService
             return $settings[$key]['value'];
         }
 
-        return data_get($settings, $key.'.value', $default);
+        // Views address settings as "group.key" (contact.phone) while rows are stored as "phone".
+        if (str_contains($key, '.')) {
+            [$group, $name] = explode('.', $key, 2);
+
+            if (isset($settings[$name]) && $settings[$name]['group'] === $group) {
+                return $settings[$name]['value'];
+            }
+        }
+
+        return $default;
     }
 
     public function set(string $key, mixed $value, string $group = 'general'): Setting
@@ -58,15 +67,6 @@ class SettingsService
                 ])
                 ->all();
         });
-    }
-
-    public function cssVariables(): array
-    {
-        return collect($this->getGroup('appearance'))
-            ->mapWithKeys(fn (mixed $value, string $key): array => [
-                '--'.str_replace('_', '-', $key) => $value,
-            ])
-            ->all();
     }
 
     private function serializeValue(mixed $value): ?string

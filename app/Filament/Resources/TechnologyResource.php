@@ -28,7 +28,7 @@ class TechnologyResource extends Resource
             Forms\Components\Section::make('البيانات')->columns(2)->schema([
                 Forms\Components\TextInput::make('name')->label('الاسم')->required(),
                 Forms\Components\TextInput::make('slug')->label('الرابط المختصر')->required()->unique(ignoreRecord: true),
-                Forms\Components\FileUpload::make('logo')->label('الشعار')->disk('public')->directory('technologies')->image(),
+                Forms\Components\FileUpload::make('logo')->label('الشعار')->disk('public')->directory('technologies')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096),
                 Forms\Components\ColorPicker::make('color')->label('اللون'),
                 Forms\Components\TextInput::make('url')->label('الرابط')->url(),
                 Forms\Components\Textarea::make('description')->label('الوصف')->columnSpanFull(),

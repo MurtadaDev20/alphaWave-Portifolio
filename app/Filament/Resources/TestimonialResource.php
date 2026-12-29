@@ -29,7 +29,7 @@ class TestimonialResource extends Resource
                 Forms\Components\Select::make('project_id')->label('المشروع')->relationship('project', 'name')->searchable()->preload(),
                 Forms\Components\TextInput::make('client_name')->label('اسم العميل')->required(),
                 Forms\Components\TextInput::make('company')->label('الشركة'),
-                Forms\Components\FileUpload::make('avatar')->label('الصورة')->disk('public')->directory('testimonials')->image(),
+                Forms\Components\FileUpload::make('avatar')->label('الصورة')->disk('public')->directory('testimonials')->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])->maxSize(4096),
                 Forms\Components\Textarea::make('content')->label('المحتوى')->required()->columnSpanFull(),
                 Forms\Components\TextInput::make('rating')->label('التقييم')->numeric()->minValue(1)->maxValue(5)->default(5),
                 Forms\Components\Toggle::make('is_published')->label('منشور')->default(true),
