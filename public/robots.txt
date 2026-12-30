@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /admin
 Disallow: /livewire
+
+Sitemap: https://alphawave-tech.com/sitemap.xml

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\HostingController;
+use App\Http\Controllers\Frontend\LlmsController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\ProjectController;
 use App\Http\Controllers\Frontend\ProjectRequestController;
@@ -26,4 +27,5 @@ Route::post('/request-project', [ProjectRequestController::class, 'store'])->mid
 Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/terms', [PageController::class, 'terms'])->name('terms');
 
+Route::get('/llms.txt', LlmsController::class)->name('llms');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');

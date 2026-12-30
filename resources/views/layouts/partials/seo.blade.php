@@ -33,6 +33,9 @@
         $image = $project->og_image ? asset('storage/'.$project->og_image) : ($project->getFirstMediaUrl('og_image') ?: $project->cover_url ?: $image);
     }
 
+    // The accounts shown in the footer, so search engines and assistants know they belong to the same company.
+    $profiles = rescue(fn () => \App\Models\SocialLink::query()->visible()->ordered()->pluck('url')->map(fn ($url) => safe_url($url))->filter(fn ($url) => str_starts_with((string) $url, 'http'))->values()->all(), [], false);
+
     $organizationSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Organization',
@@ -44,6 +47,8 @@
         'email' => $contactEmail,
         'telephone' => $contactPhone,
         'address' => $contactAddress,
+        'description' => $seoDefaults['description'],
+        'sameAs' => $profiles,
     ];
     $organizationSchema = array_filter($organizationSchema);
 
@@ -75,6 +80,37 @@
             '@context' => 'https://schema.org',
             '@type' => 'BreadcrumbList',
             'itemListElement' => $breadcrumbItems,
+        ];
+    }
+
+    // Only what the visitor can read on the page itself.
+    $listed = match (true) {
+        request()->routeIs('home') => ($services ?? collect())->take(3),
+        request()->routeIs('services') => $services ?? collect(),
+        default => collect(),
+    };
+
+    foreach ($listed as $listedService) {
+        $schemaBlocks[] = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Service',
+            'name' => $listedService->name,
+            'description' => $listedService->short_description,
+            'url' => route('services'),
+            'provider' => ['@id' => $siteUrl.'/#organization'],
+        ]);
+    }
+
+    if (request()->routeIs('faqs') && ($faqs ?? collect())->isNotEmpty()) {
+        $schemaBlocks[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'inLanguage' => 'ar',
+            'mainEntity' => $faqs->map(fn ($faq): array => [
+                '@type' => 'Question',
+                'name' => $faq->question,
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => plain_text($faq->answer)],
+            ])->all(),
         ];
     }
 

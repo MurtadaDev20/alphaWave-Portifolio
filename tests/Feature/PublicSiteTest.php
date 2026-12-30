@@ -6,6 +6,7 @@ use App\Models\Faq;
 use App\Models\Page;
 use App\Models\Project;
 use App\Models\ProjectRequest;
+use App\Models\Service;
 use App\Models\SocialLink;
 use App\Models\Visitor;
 use App\Services\SettingsService;
@@ -38,6 +39,28 @@ class PublicSiteTest extends TestCase
     {
         // Loop variables in a view reach the layout, so one named $title or $project would replace the page title.
         $this->get('/')->assertSee('<title>'.e(setting('seo.seo_title')).'</title>', false);
+    }
+
+    public function test_assistants_can_read_a_short_version_of_the_site(): void
+    {
+        $service = Service::query()->published()->ordered()->first();
+
+        $this->get('/llms.txt')->assertOk()->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
+            ->assertSee('# ALPHA WAVE TECH', false)->assertSee($service->name, false)->assertSee(route('faqs'), false)
+            ->assertSee('https://wa.me/9647845230250', false)->assertDontSee('<', false);
+
+        $this->get('/', ['Accept' => 'text/markdown'])->assertOk()
+            ->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')->assertSee('# ALPHA WAVE TECH', false);
+
+        $home = $this->get('/')->assertSee('<!DOCTYPE html>', false)->assertHeader('Vary');
+        $this->assertStringContainsString('/llms.txt', $home->headers->get('Link'));
+    }
+
+    public function test_structured_data_describes_what_each_page_shows(): void
+    {
+        $this->get('/')->assertSee('"@type":"Service"', false)->assertSee('"sameAs":["https://www.instagram.com/alph.awave"]', false);
+        $this->get('/faqs')->assertSee('"@type":"FAQPage"', false);
+        $this->get('/contact')->assertDontSee('"@type":"Service"', false)->assertDontSee('FAQPage', false);
     }
 
     public function test_admin_login_has_security_headers(): void

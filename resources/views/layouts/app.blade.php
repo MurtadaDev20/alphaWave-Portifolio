@@ -15,10 +15,12 @@
     <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     <meta name="theme-color" content="{{ setting('appearance.secondary_color', '#04120C') }}">
 
-    <link rel="preload" href="{{ asset('fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
+    <link rel="preload" href="{{ asset('fonts/montserrat-latin-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     <style>
+        {{-- Part of the page, so the first paint does not wait for one more file. --}}
+        {!! str_replace('url(', 'url(/fonts/', file_get_contents(public_path('fonts/fonts.css'))) !!}
         :root {
             --c-bg: {{ theme_color('appearance.secondary_color', '#04120C') }};
             --c-card: {{ theme_color('appearance.card_color', '#0B2017') }};

@@ -49,6 +49,17 @@ if (! function_exists('rich_text')) {
     }
 }
 
+if (! function_exists('plain_text')) {
+    /** The words of a rich text on their own, for search engines and assistants. */
+    function plain_text(?string $value): string
+    {
+        $value = preg_replace('~<(script|style)\b.*?</\1\s*>~is', ' ', (string) $value);
+        $spaced = preg_replace('~<(?:br|/p|/li|/h[1-6]|/div)\b[^>]*>~i', ' ', $value);
+
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($spaced), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    }
+}
+
 if (! function_exists('theme_color')) {
     /** Hex colour from settings as "r g b", falling back when the saved value is not a valid hex. */
     function theme_color(string $key, string $default): string
